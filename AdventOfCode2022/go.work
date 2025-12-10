@@ -1,0 +1,57 @@
+go 1.19
+
+use ./day1
+use ./day2
+use ./day3
+use ./day4
+use ./day5
+use ./day6
+
+use ./day7
+
+
+use ./day8
+
+
+use ./day9
+
+
+use ./day10
+
+
+use ./day11
+
+
+use ./day12
+
+
+use ./day13
+
+
+use ./day14
+
+
+use ./day15
+
+
+use ./day16
+
+
+use ./day17
+
+
+use ./day18
+
+
+
+use ./day20
+
+
+use ./day21
+
+
+use ./day22
+
+
+use ./day23
+
