@@ -53,6 +53,15 @@ After making the ten shortest connections, there are 11 circuits: one circuit wh
 
 Your list contains many junction boxes; connect together the 1000 pairs of junction boxes which are closest together. Afterward, what do you get if you multiply together the sizes of the three largest circuits?
 
+--- Part Two ---
+
+The Elves were right; they definitely don't have enough extension cables. You'll need to keep connecting junction boxes together until they're all in one large circuit.
+
+Continuing the above example, the first connection which causes all of the junction boxes to form a single circuit is between the junction boxes at 216,146,977 and 117,168,530. The Elves need to know how far those junction boxes are from the wall so they can pick the right extension cable; multiplying the X coordinates of those two junction boxes (216 and 117) produces 25272.
+
+Continue connecting the closest unconnected pairs of junction boxes together until they're all in the same circuit. What do you get if you multiply together the X coordinates of the last two junction boxes you need to connect?
+
+
 """
 
 from math import sqrt, prod
@@ -130,10 +139,81 @@ def part(file_name, total_connections):
     # print([e[-1] for e in sorted(connected_components, key=lambda item: item[1], reverse=True)[:3]])
     return prod([e[-1] for e in sorted(connected_components, key=lambda item: item[1], reverse=True)[:3]])
 
+# TODO: Is there a better way to unify both of part1 and part2
+# int he way that it is nicer.
+def part2(file_name):
+    points = []
+    pairs = []
+    with open(file_name) as f:
+        for line in f:
+            x, y, z = [int(e) for e in line.strip().split(",")]
+            points.append((x, y, z))
+    
+    for i in range(len(points)):
+        pi = points[i]
+        for j in range(i+1, len(points)):
+            pj = points[j]
+            pairs.append((dist(pi, pj), pi, pj))
+    pairs.sort()
 
-def test_part(file_name, total_connections, expected):
+
+    circuits = {}
+
+    # p => [p.parent, p.size]
+    def find(p):
+        if p not in circuits:
+            # originally the parent of p is itself
+            circuits[p] = [p, 1]
+            return circuits[p]
+        root = p
+        while circuits[root][0] != root:
+            root = circuits[root][0]
+        
+        # fix all the parent of p to root to points to p
+        while circuits[p][0] != root:
+            parent = circuits[p][0]
+            circuits[p][0] = root
+            p = parent
+        return circuits[root]
+
+    # We need a way to quickly figure out if the two points
+    # need connecting if they are indirectly connected ?
+    # Sound like we need to figure out the connected components
+    # This is the disjoint set data structure
+    # https://en.wikipedia.org/wiki/Disjoint-set_data_structure
+    for _, p1, p2 in pairs:
+        # print(p1, p2)
+        pb1, pb2 = p1, p2        
+        p1 = find(p1)
+        p2 = find(p2)
+        # disjoint data set
+        # if they are in the same unit
+        # do nothing
+        if p1 == p2:
+            # print("same-unit!!!!")
+            continue
+        # p1 to always be the one with size > p2
+        # swap p1, p2 as needed ?
+        if p1[1] < p1[1]:
+            p1, p2 = p2, p1
+        # p1.size += p2.size
+        p2[0] = p1[0]
+        p1[1] += p2[1]
+        if len(circuits) == len(points):
+            return pb1[0] * pb2[0]
+    return -1
+
+def test_part1(file_name, total_connections, expected):
     actual = part(file_name, total_connections)
     assert expected == actual, "Expected {} But Got {}".format(expected, actual)
 
-test_part("day8_sample.txt", 10, 40)
-test_part("day8.txt", 1000, 133574)
+
+def test_part2(file_name, expected):
+    actual = part2(file_name)
+    assert expected == actual, "Expected {} But Got {}".format(expected, actual)
+
+test_part1("day8_sample.txt", 10, 40)
+test_part1("day8.txt", 1000, 133574)
+
+test_part2("day8_sample.txt", 25272)
+test_part2("day8.txt", 2435100380)
