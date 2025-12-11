@@ -55,7 +55,7 @@ Your list contains many junction boxes; connect together the 1000 pairs of junct
 
 """
 
-from math import sqrt
+from math import sqrt, prod
 
 # point is a tuple of (x, y, z)
 # assumption is both p1 and p2
@@ -65,13 +65,75 @@ def dist(p1, p2):
         return p*p
     return sqrt(sum([sq(p1[i] - p2[i]) for i in range(len(p1))]))
 
-def part(file_name):
+def part(file_name, total_connections):
     points = []
+    pairs = []
     with open(file_name) as f:
         for line in f:
             x, y, z = [int(e) for e in line.strip().split(",")]
             points.append((x, y, z))
     
-    print(points)
+    for i in range(len(points)):
+        pi = points[i]
+        for j in range(i+1, len(points)):
+            pj = points[j]
+            pairs.append((dist(pi, pj), pi, pj))
+    pairs.sort()
 
-part("day8_sample.txt")
+
+    circuits = {}
+
+    # p => [p.parent, p.size]
+    def find(p):
+        if p not in circuits:
+            # originally the parent of p is itself
+            circuits[p] = [p, 1]
+            return circuits[p]
+        root = p
+        while circuits[root][0] != root:
+            root = circuits[root][0]
+        
+        # fix all the parent of p to root to points to p
+        while circuits[p][0] != root:
+            parent = circuits[p][0]
+            circuits[p][0] = root
+            p = parent
+        return circuits[root]
+
+    # We need a way to quickly figure out if the two points
+    # need connecting if they are indirectly connected ?
+    # Sound like we need to figure out the connected components
+    # This is the disjoint set data structure
+    # https://en.wikipedia.org/wiki/Disjoint-set_data_structure
+    for _, p1, p2 in pairs[:total_connections]:
+        # print(p1, p2)
+        p1 = find(p1)
+        p2 = find(p2)
+        # disjoint data set
+        # if they are in the same unit
+        # do nothing
+        if p1 == p2:
+            # print("same-unit!!!!")
+            continue
+        # p1 to always be the one with size > p2
+        # swap p1, p2 as needed ?
+        if p1[1] < p1[1]:
+            p1, p2 = p2, p1
+        # p1.size += p2.size
+        p2[0] = p1[0]
+        p1[1] += p2[1]
+
+        # print(circuits)
+        # print("----")
+    connected_components = [v for k,v in circuits.items() if k == v[0]]
+    # print("component-root:", connected_components)
+    # print([e[-1] for e in sorted(connected_components, key=lambda item: item[1], reverse=True)[:3]])
+    return prod([e[-1] for e in sorted(connected_components, key=lambda item: item[1], reverse=True)[:3]])
+
+
+def test_part(file_name, total_connections, expected):
+    actual = part(file_name, total_connections)
+    assert expected == actual, "Expected {} But Got {}".format(expected, actual)
+
+test_part("day8_sample.txt", 10, 40)
+test_part("day8.txt", 1000, 133574)
