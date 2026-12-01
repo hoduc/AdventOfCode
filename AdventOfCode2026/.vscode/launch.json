@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Debug AdventOfCode2026",
+            "target": "AdventOfCode2026",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug AdventOfCode2026"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Release AdventOfCode2026",
+            "target": "AdventOfCode2026",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release AdventOfCode2026"
+        }
+    ]
+}

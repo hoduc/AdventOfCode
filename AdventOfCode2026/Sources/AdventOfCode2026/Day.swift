@@ -1,0 +1,3 @@
+protocol Day {
+    func execute()
+}
