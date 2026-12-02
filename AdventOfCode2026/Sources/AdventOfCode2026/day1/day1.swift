@@ -50,40 +50,16 @@ Analyze your list of IDs. What do you get if you multiply together the three IDs
 
 import Foundation
 
-struct Day1: Day {
-    static func readFile(fileName: String) {
-        
-    }
-
+struct Day1: Day<Int> {
     
-    func execute() {
+    func solve(relativePath: String) -> Int {
         var containers = [Int: Int]()
-        let fileURL = URL(fileURLWithPath: "Sources/AdventOfCode2026/day1/day1.txt")
-
-        do {
-            // 1. Read the file bytes safely into a Data container
-            let data = try Data(contentsOf: fileURL)
-            
-            // 2. Decode the Data into a native Swift String safely
-            if let contents = String(data: data, encoding: .utf8) {
-                
-                // 3. Process the content line by line
-                contents.enumerateLines { line, stop in
-                    // TODO: online because we want to initialize a structure that can store them
-                    
-                    if !line.isEmpty, let number = Int(line){                        
-                        containers[number, default: 1] += 1
-                    }
-
-                }
-            } else {
-                print("Failed to decode file contents as UTF-8.")
+        loadLines(from: relativePath) { line in
+            if !line.isEmpty, let number = Int(line) {
+                containers[number, default: 1] += 1
             }
-
-            print(containers.sorted {$0.value > $1.value}.map{$0.key}.prefix(3).reduce(1, *))
-            
-        } catch {
-            print("Failed to read file: \(error)")
         }
+        return containers.sorted {$0.value > $1.value}.map{$0.key}.prefix(3).reduce(1, *);
     }
+
 }
