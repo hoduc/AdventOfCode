@@ -10,3 +10,11 @@ func day1_part1(relativePath: String, expected: Int) async throws {
 }
 
 
+@Test(arguments: zip(
+    ["day1/day1_sample.txt"],
+    [123]
+))
+func day1_part2(relativePath: String, expected: Int) async throws {
+    Day1().assert2(expected: expected, relativePath: relativePath)
+}
+
