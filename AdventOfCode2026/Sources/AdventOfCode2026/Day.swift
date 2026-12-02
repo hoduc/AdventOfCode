@@ -5,7 +5,8 @@ protocol Day<Result> {
     associatedtype Result: Equatable
     var baseDirectory: String { get }
 
-    func solve(relativePath: String) -> Result
+    func solve1(relativePath: String) -> Result
+    func solve2(relativePath: String) -> Result
 }
 
 extension Day {
@@ -29,8 +30,18 @@ extension Day {
         }
     }
 
-    func assert(expected: Result, relativePath: String, sourceLocation: SourceLocation = #_sourceLocation) {
-        let actual = solve(relativePath: relativePath)
+    func assert(expected: Result, relativePath: String, solveFn: @escaping(String) -> Result, sourceLocation: SourceLocation = #_sourceLocation) {
+        let actual = solveFn(relativePath)
         #expect(actual == expected, sourceLocation: sourceLocation)
     }
+
+    func assert1(expected: Result, relativePath: String, sourceLocation: SourceLocation = #_sourceLocation) {
+        assert(expected: expected, relativePath: relativePath, solveFn: solve1)
+    }
+
+    func assert2(expected: Result, relativePath: String, sourceLocation: SourceLocation = #_sourceLocation) {
+        assert(expected: expected, relativePath: relativePath, solveFn: solve2)
+    }
+
+    
 }

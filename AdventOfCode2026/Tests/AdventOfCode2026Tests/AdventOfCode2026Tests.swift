@@ -5,9 +5,8 @@ import Testing
     ["day1/day1_sample.txt", "day1/day1.txt"],
     [186276, 129518750]
 ))
-func day1_sample(relativePath: String, expected: Int) async throws {
-    // print("hello_test!!!")
-    Day1().assert(expected: expected, relativePath: relativePath)
+func day1_part1(relativePath: String, expected: Int) async throws {
+    Day1().assert1(expected: expected, relativePath: relativePath)
 }
 
 

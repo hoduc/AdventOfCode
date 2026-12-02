@@ -51,15 +51,23 @@ Analyze your list of IDs. What do you get if you multiply together the three IDs
 import Foundation
 
 struct Day1: Day<Int> {
-    
-    func solve(relativePath: String) -> Int {
+
+    func containers(relativePath: String) -> [Int: Int] {
         var containers = [Int: Int]()
         loadLines(from: relativePath) { line in
             if !line.isEmpty, let number = Int(line) {
                 containers[number, default: 1] += 1
             }
         }
-        return containers.sorted {$0.value > $1.value}.map{$0.key}.prefix(3).reduce(1, *);
+        return containers
+    }
+    
+    func solve1(relativePath: String) -> Int {
+        return containers(relativePath: relativePath).sorted {$0.value > $1.value}.map{$0.key}.prefix(3).reduce(1, *);
+    }
+
+    func solve2(relativePath: String) -> Int {
+        return 123
     }
 
 }
