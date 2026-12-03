@@ -60,8 +60,6 @@ Analyze your list of IDs again. What do you get if you multiply together the thr
 
 */
 
-import Foundation
-
 struct Day1: Day<Int> {
 
     func solve(relativePath: String, by cmp: ((key: Int, value: Int), (key: Int, value: Int)) -> Bool) -> Int {
