@@ -46,28 +46,40 @@ Maybe there's a faster way to find what they're looking for: identify the three 
 In this list, the three most common IDs are 76, 57, and 43. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives 186276.)
 
 Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
+
+
+--- Part Two ---
+
+That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need.
+
+While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they need: thingamabobs, thingamajigs, and screws. One of the Elves vaguely recalls her grandfather complaining about how he had to walk all the way across the shed every time he needed a thingamajig, thingamabob, or a screw, since there were always so few containers of each.
+
+This time, you'll need to identify the three least common IDs in the list. In the example list above, the three least common IDs are 45, 78, and 55; these multiply together to produce 193050.
+
+Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
+
 */
 
 import Foundation
 
 struct Day1: Day<Int> {
 
-    func containers(relativePath: String) -> [Int: Int] {
+    func solve(relativePath: String, by cmp: ((key: Int, value: Int), (key: Int, value: Int)) -> Bool) -> Int {
         var containers = [Int: Int]()
         loadLines(from: relativePath) { line in
             if !line.isEmpty, let number = Int(line) {
                 containers[number, default: 1] += 1
             }
         }
-        return containers
+        return containers.sorted(by: cmp).map{$0.key}.prefix(3).reduce(1, *)
     }
     
     func solve1(relativePath: String) -> Int {
-        return containers(relativePath: relativePath).sorted {$0.value > $1.value}.map{$0.key}.prefix(3).reduce(1, *);
+        return solve(relativePath: relativePath, by: {$0.value > $1.value})
     }
 
     func solve2(relativePath: String) -> Int {
-        return 123
+        return solve(relativePath: relativePath, by: {$0.value < $1.value})
     }
 
 }
